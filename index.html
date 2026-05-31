@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rynn Match Calculator 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffb6c1);
+    overflow:hidden;
+}
+
+.hearts{
+    position:fixed;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+
+.heart{
+    position:absolute;
+    color:white;
+    animation:float 8s linear infinite;
+    opacity:.5;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-100px);
+    }
+}
+
+.container{
+    width:90%;
+    max-width:450px;
+    background:rgba(255,255,255,0.95);
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,.2);
+}
+
+h1{
+    color:#ff3366;
+    margin-bottom:8px;
+}
+
+.subtitle{
+    color:#666;
+    margin-bottom:25px;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    margin:8px 0;
+    border:2px solid #ffd1dc;
+    border-radius:12px;
+    font-size:16px;
+    outline:none;
+}
+
+input:focus{
+    border-color:#ff4d88;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    margin-top:10px;
+    border:none;
+    border-radius:12px;
+    background:#ff4d88;
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.03);
+}
+
+.result{
+    display:none;
+    margin-top:25px;
+}
+
+.percent{
+    font-size:48px;
+    font-weight:bold;
+    color:#ff3366;
+}
+
+.bar{
+    width:100%;
+    height:18px;
+    background:#eee;
+    border-radius:50px;
+    overflow:hidden;
+    margin:15px 0;
+}
+
+.fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#ff3366,#ff7eb3);
+    transition:1s;
+}
+
+.message{
+    font-size:18px;
+    font-weight:600;
+    color:#444;
+}
+
+.share{
+    margin-top:15px;
+    background:#25D366;
+}
+
+.footer{
+    margin-top:20px;
+    font-size:13px;
+    color:#999;
+}
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="container">
+
+    <h1>💖 Rynn Match Calculator</h1>
+    <p class="subtitle">Cari tahu seberapa cocok kalian berdua!</p>
+
+    <input type="text" id="namaA" placeholder="Masukkan Nama A">
+    <input type="text" id="namaB" placeholder="Masukkan Nama B">
+
+    <button onclick="cekJodoh()">💘 Cek Kecocokan</button>
+
+    <div class="result" id="result">
+        <h2 id="pair"></h2>
+
+        <div class="percent" id="percent">0%</div>
+
+        <div class="bar">
+            <div class="fill" id="fill"></div>
+        </div>
+
+        <div class="message" id="message"></div>
+
+        <button class="share" onclick="shareWA()">
+            📱 Bagikan ke WhatsApp
+        </button>
+    </div>
+
+    <div class="footer">
+        Made with ❤️ by Rynn
+    </div>
+
+</div>
+
+<script>
+let hasilText = "";
+
+function hitungPersen(a,b){
+    let gabung = (a+b).toLowerCase();
+    let total = 0;
+
+    for(let i=0;i<gabung.length;i++){
+        total += gabung.charCodeAt(i);
+    }
+
+    return (total * 7) % 101;
+}
+
+function cekJodoh(){
+
+    let a = document.getElementById("namaA").value.trim();
+    let b = document.getElementById("namaB").value.trim();
+
+    if(!a || !b){
+        alert("Masukkan kedua nama terlebih dahulu!");
+        return;
+    }
+
+    let persen = hitungPersen(a,b);
+
+    let pesan = "";
+
+    if(persen >= 90){
+        pesan = "💍 Kalian cocok banget, tinggal tunggu pelaminan!";
+    }else if(persen >= 75){
+        pesan = "🥰 Hubungan yang sangat menjanjikan!";
+    }else if(persen >= 60){
+        pesan = "😍 Cocok dan punya peluang besar!";
+    }else if(persen >= 40){
+        pesan = "😊 Lumayan cocok, perlu saling memahami.";
+    }else if(persen >= 20){
+        pesan = "🤔 Masih perlu banyak usaha.";
+    }else{
+        pesan = "😂 Sepertinya lebih cocok jadi teman.";
+    }
+
+    document.getElementById("result").style.display = "block";
+    document.getElementById("pair").innerHTML = a + " ❤️ " + b;
+    document.getElementById("percent").innerHTML = persen + "%";
+    document.getElementById("message").innerHTML = pesan;
+
+    setTimeout(()=>{
+        document.getElementById("fill").style.width = persen + "%";
+    },100);
+
+    hasilText = `💖 Hasil Kecocokan 💖
+
+${a} ❤️ ${b}
+
+Tingkat kecocokan: ${persen}%
+
+${pesan}
+
+Cek juga di Rynn Match Calculator!`;
+}
+
+function shareWA(){
+    let url = "https://wa.me/?text=" + encodeURIComponent(hasilText);
+    window.open(url,"_blank");
+}
+
+for(let i=0;i<25;i++){
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random()*100 + "%";
+    heart.style.fontSize = (15 + Math.random()*25) + "px";
+    heart.style.animationDuration = (5 + Math.random()*5) + "s";
+    document.getElementById("hearts").appendChild(heart);
+}
+</script>
+
+</body>
+</html>
